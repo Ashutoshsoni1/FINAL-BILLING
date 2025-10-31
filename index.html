@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>JP JEWELLERS — Billing (V10)</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site">
+  <header class="site-header">
+    <div class="logo-wrap">
+      <img src="assets/logo.png" alt="JP JEWELLERS" class="logo">
+    </div>
+    <div class="shop-info">
+      <div class="shop-name">JP JEWELLERS</div>
+      <div class="shop-addr">SHAHPUR DISTRICT, BETUL (M.P.)</div>
+      <div class="shop-gstin">GSTIN: 23ALUPS4165P1Z5</div>
+    </div>
+    <div class="meta-right">
+      <label>Date <input id="bill_date" type="date"></label>
+      <label>Bill No <input id="bill_no_input" type="number" min="1"></label>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="left">
+      <div class="card">
+        <h3>Customer</h3>
+        <input id="cust_name" placeholder="Customer name">
+        <input id="cust_mobile" placeholder="Mobile number">
+      </div>
+
+      <div class="card small-card">
+        <h3>Add Item</h3>
+        <div class="row">
+          <select id="item_type"><option value="silver">Silver</option><option value="gold">Gold</option></select>
+          <input id="it_w" type="number" placeholder="Weight (g)">
+        </div>
+        <div class="row">
+          <input id="it_rate" type="number" placeholder="Rate per g (leave blank to derive)">
+          <input id="it_mc" type="number" placeholder="Making (₹/g for silver, % for gold)">
+        </div>
+        <input id="it_desc" placeholder="Description (optional)">
+        <div class="row">
+          <button class="btn" id="addBtn">Add Item</button>
+          <button class="btn secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="card small-card">
+        <h3>Reverse Calculation</h3>
+        <input id="rev_total" type="number" placeholder="Enter final TOTAL amount to match">
+        <div class="row">
+          <button class="btn" id="applyReverse">Apply</button>
+          <button class="btn secondary" id="resetReverse">Reset</button>
+        </div>
+        <div id="reverseNote" class="muted">This reduces making charges across silver (₹/g) and gold (%) equally so rates remain unchanged.</div>
+      </div>
+
+      <div class="card actions-card">
+        <div class="row">
+          <button class="btn save" id="saveBill">Save Bill</button>
+          <button class="btn print" id="printBill">Print / PDF</button>
+        </div>
+        <div class="row">
+          <button class="btn wa" id="shareWA">Share WhatsApp</button>
+          <button class="btn clr" id="clearAll">Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="card list-card">
+        <h3>Items</h3>
+        <table id="itemsTable">
+          <thead><tr><th>#</th><th>Type</th><th>Desc</th><th>W (g)</th><th>Rate</th><th>MC</th><th class="right">Value (₹)</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card total-card">
+        <h3>Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0.00</span></div>
+        <div class="summary-row"><span>Total GST (3%)</span><span id="total_gst">₹0.00</span></div>
+        <div class="summary-row small"><span>CGST 1.5%</span><span id="cgst">₹0.00</span></div>
+        <div class="summary-row small"><span>SGST 1.5%</span><span id="sgst">₹0.00</span></div>
+        <div class="summary-row grand"><span>Grand Total</span><span id="grand_total">₹0.00</span></div>
+      </div>
+
+      <div class="card history-card">
+        <h3>Saved Bills</h3>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Printable invoice template -->
+<aside id="invoiceTemplate" class="invoice-template" style="display:none">
+  <div class="inv-header">
+    <div><img src="assets/logo.png" class="inv-logo"></div>
+    <div class="inv-shop">
+      <h2>JP JEWELLERS</h2>
+      <div>SHAHPUR DISTRICT, BETUL (M.P.)</div>
+      <div>GSTIN: 23ALUPS4165P1Z5</div>
+    </div>
+  </div>
+  <hr>
+  <div class="inv-meta">
+    <div><strong>Bill No:</strong> <span id="inv_no"></span></div>
+    <div><strong>Date:</strong> <span id="inv_date"></span></div>
+    <div><strong>Customer:</strong> <span id="inv_cust"></span></div>
+    <div><strong>Mobile:</strong> <span id="inv_mob"></span></div>
+  </div>
+  <table class="inv-table">
+    <thead><tr><th>#</th><th>Item</th><th>W (g)</th><th>Rate</th><th>MC</th><th class="right">Value (₹)</th></tr></thead>
+    <tbody id="inv_items"></tbody>
+    <tfoot>
+      <tr><td colspan="5" class="right">Subtotal</td><td id="inv_sub">₹0.00</td></tr>
+      <tr><td colspan="5" class="right">Total GST (3%)</td><td id="inv_gst">₹0.00</td></tr>
+      <tr><td colspan="5" class="right">CGST 1.5%</td><td id="inv_cgst">₹0.00</td></tr>
+      <tr><td colspan="5" class="right">SGST 1.5%</td><td id="inv_sgst">₹0.00</td></tr>
+      <tr><td colspan="5" class="right grand">Grand Total</td><td id="inv_total">₹0.00</td></tr>
+    </tfoot>
+  </table>
+  <div class="inv-sign">
+    <div class="sign-box">Customer's Signature</div>
+    <div class="sign-box">For JP JEWELLERS (Authorised Sign)</div>
+  </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>

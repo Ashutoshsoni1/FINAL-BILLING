@@ -1,0 +1,49 @@
+:root{
+  --gold-600:#f5c400;
+  --gold-700:#e6b800;
+  --bg:#fff8e6;
+  --muted:#7a5a00;
+  --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, Arial, sans-serif;background:var(--bg);margin:0;color:#222}
+.site-header{display:flex;gap:12px;align-items:center;padding:12px;background:var(--gold-600);color:#3a2a00;justify-content:space-between}
+.logo{width:56px;height:56px;border-radius:8px;background:#fff3aa;padding:6px}
+.shop-info{line-height:1}
+.shop-name{font-weight:700;font-size:18px}
+.meta-right{display:flex;gap:8px;align-items:center}
+.meta-right input{padding:6px;border-radius:6px;border:1px solid rgba(0,0,0,0.1)}
+.main{display:flex;gap:14px;padding:12px;flex-wrap:wrap}
+.left{flex:1;min-width:260px}
+.right{flex:1;min-width:300px}
+.card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);margin-bottom:12px}
+.small-card input, .card input{font-size:15px;padding:10px}
+.row{display:flex;gap:8px;margin-top:8px}
+.row input, .row select{flex:1}
+.btn{background:var(--gold-700);color:#2b1f00;border:none;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn.secondary{background:#fff;border:1px solid #e6b800}
+.btn.save{background:#0b7e28;color:#fff}
+.btn.print{background:#0a7e2e;color:#fff}
+.btn.wa{background:#25D366;color:#fff}
+.btn.clr{background:#c62828;color:#fff}
+.list-card table{width:100%;border-collapse:collapse;font-size:14px}
+.list-card th, .list-card td{padding:8px;border-bottom:1px solid #f0e3a2;text-align:left}
+.right .total-card{padding:12px;background:linear-gradient(90deg,#fff7e6,#fff2db);border-radius:12px}
+.summary-row{display:flex;justify-content:space-between;padding:6px 0}
+.summary-row.small{font-size:13px;color:var(--muted)}
+.summary-row.grand{font-weight:800;font-size:18px;border-top:1px dashed #f0e3a2;padding-top:10px;margin-top:6px}
+.history-card .saved{background:#fff3b0;padding:8px;margin:6px 0;border-radius:8px}
+.muted{color:#666;font-size:13px;margin-top:6px}
+
+/* invoice print styles */
+.invoice-template{display:none}
+@media print{
+  body *{visibility:hidden}
+  .invoice-template, .invoice-template *{visibility:visible}
+  .invoice-template{position:fixed;left:0;top:0;width:100%;padding:20px;background:#fff}
+}
+@media (max-width:800px){
+  .main{flex-direction:column;padding:10px}
+  .shop-name{font-size:16px}
+  .btn{padding:12px;font-size:15px}
+}
